@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маркетплейс электроники</title>
+    <link rel="icon" href="./assets/img/favicon.ico" type="image/x-icon">
+    <!-- Подключение Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Стили сайта -->
+    <link rel="stylesheet" href="./assets/styles/style.css">
+    <!-- Иконки Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+</head>
+
+<body>
+    <header class="container-fluid py-3 mb-4">
+        <div class="row g-2">
+            <!-- Логотип -->
+            <div class="col-6 col-md-auto">
+                <a href="./index.html" class="logo-link">
+                    <img src="./assets/img/Logo.png" width="150" alt="Логотип">
+                </a>
+            </div>
+
+            <!-- Кнопки избранное, корзина, аккаунт - скрыты на десктопе, видны на мобильных-->
+            <div class="col-6 col-md-auto d-md-none d-flex justify-content-end gap-2">
+                <a href="./404.html" class="btn btn-sm d-flex align-items-center position-relative">
+                    <i class="bi bi-heart"></i>
+                    <span
+                        class="favorite-badge-mobile cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.7rem; display: none;">0</span>
+                </a>
+                <a href="./404.html" class="btn btn-sm d-flex align-items-center position-relative">
+                    <i class="bi bi-bag"></i>
+                    <span
+                        class="cart-badge-mobile cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.7rem; display: none;">0</span>
+                </a>
+                <a href="./404.html" class="btn btn-sm d-flex align-items-center">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+            </div>
+
+            <!-- Каталог и поиск -->
+            <div class="dropdown col-12 col-md d-flex">
+                <button id="menuToggle" class="catalog-btn btn btn-primary d-flex align-items-center gap-2 me-3"
+                    data-bs-toggle="dropdown">
+                    <span class="hamburger-icon d-flex flex-column me-1">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </span>
+                    <span>Каталог</span>
+                </button>
+
+                <ul class="dropdown-menu">
+                    <li><a href="./404.html" class="sidebar-link"><i class="bi bi-phone me-3"></i>Смартфоны</a></li>
+                    <li><a href="./404.html" class="sidebar-link"><i class="bi bi-tablet me-3"></i>Планшеты</a></li>
+                    <li><a href="./404.html" class="sidebar-link"><i class="bi bi-laptop me-3"></i>Ноутбуки</a></li>
+                    <li><a href="./404.html" class="sidebar-link"><i class="bi bi-pc-display me-3"></i>Компьютеры</a>
+                    </li>
+                    <li><a href="./404.html" class="sidebar-link"><i class="bi bi-headset me-3"></i>Периферия</a></li>
+                    <li><a href="./404.html" class="sidebar-link"><i class="bi bi-controller me-3"></i>Для геймеров</a>
+                    </li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a href="./404.html" class="sidebar-link"><i class="bi bi-stars me-3"></i>Отзывы</a></li>
+                    <li><a href="./faq.html" class="sidebar-link"><i class="bi bi-patch-question me-3"></i>FAQ</a></li>
+                    <li><a href="./contacts.html" class="sidebar-link"><i class="bi bi-card-list me-3"></i>Контакты</a>
+                    </li>
+                </ul>
+
+                <div class="input-group w-100">
+                    <input type="search" class="form-control" placeholder="Найти...">
+                    <button class="btn btn-outline-secondary" type="button"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+
+            <!-- Кнопки избранное, корзина, аккаунт - скрыты на мобильных, видны на десктопе -->
+            <div class="col-md-auto d-none d-md-flex gap-2">
+                <a href="./404.html" class="btn position-relative">
+                    <i class="bi bi-heart"></i>
+                    <span
+                        class="favorite-badge-desktop cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.7rem; display: none;">0</span>
+                </a>
+                <a href="./404.html" class="btn position-relative">
+                    <i class="bi bi-bag"></i>
+                    <span
+                        class="cart-badge-desktop cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.7rem; display: none;">0</span>
+                </a>
+                <a href="./404.html" class="btn">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid">
+        <!-- Секция "Акции" -->
+        <section id="Реклама" class="container-fluid mb-4">
+            <div class="row justify-content-center">
+                <!-- Левая колонка: статичное большое изображение -->
+                <div class="col-md-6 mb-3">
+                    <img src="./assets/img/promo0.png" alt="Специальное предложение"
+                        class="img-fluid w-100 h-100 rounded-3 shadow-sm object-fit-cover border">
+                </div>
+
+                <!-- Правая колонка: карусель с акциями -->
+                <div class="col-md-6">
+                    <!-- Bootstrap карусель -->
+                    <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+                        <!-- Индикаторы слайдов -->
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active"
+                                aria-current="true" aria-label="Слайд 1"></button>
+                            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1"
+                                aria-label="Слайд 2"></button>
+                            <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2"
+                                aria-label="Слайд 3"></button>
+                        </div>
+
+                        <!-- Контейнер слайдов -->
+                        <div class="carousel-inner rounded-3 shadow-sm">
+                            <!-- Слайды (интервал автосмены - 1.5 сек) -->
+                            <div class="carousel-item active" data-bs-interval="1500">
+                                <img src="./assets/img/promo1.png" class="d-block w-100" alt="Акция 1">
+                            </div>
+                            <div class="carousel-item" data-bs-interval="1500">
+                                <img src="./assets/img/promo2.png" class="d-block w-100" alt="Акция 2">
+                            </div>
+                            <div class="carousel-item" data-bs-interval="1500">
+                                <img src="./assets/img/promo3.png" class="d-block w-100" alt="Акция 3">
+                            </div>
+                        </div>
+
+                        <!-- Кнопки переключения слайдов -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Предыдущий</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Следующий</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Категории товаров" -->
+        <section id="Категории" class="container-fluid mb-5">
+            <h2 class="mb-4">Категории</h2>
+            <!-- Сетка категорий (адаптивная: 2 -> 3 -> 6 колонок) -->
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-6 g-4">
+                <!-- Карточка категории 1: Смартфоны -->
+                <div class="col">
+                    <a href="./404.html" class="text-decoration-none">
+                        <div class="category-card card h-100 hover-shadow">
+                            <div class="card-body text-center">
+                                <i class="bi bi-phone fs-1 text-primary mb-3"></i>
+                                <p class="card-title text-dark h5 text-nowrap">Смартфоны</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Карточка категории 2: Планшеты -->
+                <div class="col">
+                    <a href="./404.html" class="text-decoration-none">
+                        <div class="category-card card h-100 hover-shadow">
+                            <div class="card-body text-center">
+                                <i class="bi bi-tablet fs-1 text-primary mb-3"></i>
+                                <p class="card-title text-dark h5">Планшеты</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Карточка категории 3: Ноутбуки -->
+                <div class="col">
+                    <a href="./404.html" class="text-decoration-none">
+                        <div class="category-card card h-100 hover-shadow">
+                            <div class="card-body text-center">
+                                <i class="bi bi-laptop fs-1 text-primary mb-3"></i>
+                                <p class="card-title text-dark h5">Ноутбуки</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Карточка категории 4: ПК -->
+                <div class="col">
+                    <a href="./404.html" class="text-decoration-none">
+                        <div class="category-card card h-100 hover-shadow">
+                            <div class="card-body text-center">
+                                <i class="bi bi-pc-display fs-1 text-primary mb-3"></i>
+                                <p class="card-title text-dark h5">ПК</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Карточка категории 5: Периферия -->
+                <div class="col">
+                    <a href="./404.html" class="text-decoration-none">
+                        <div class="category-card card h-100 hover-shadow">
+                            <div class="card-body text-center">
+                                <i class="bi bi-headset fs-1 text-primary mb-3"></i>
+                                <p class="card-title text-dark h5 text-nowrap">Периферия</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Карточка категории 6: Для геймеров -->
+                <div class="col">
+                    <a href="./404.html" class="text-decoration-none">
+                        <div class="category-card card h-100 hover-shadow">
+                            <div class="card-body text-center">
+                                <i class="bi bi-controller fs-1 text-primary mb-3"></i>
+                                <p class="card-title text-dark h5">Для геймеров</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Новинки" -->
+        <section id="Новинки" class="container-fluid mb-5">
+            <!-- Заголовок и ссылка "Все товары" -->
+            <div class="d-flex justify-content-between align-items-baseline mb-4">
+                <h2>Новинки</h2>
+                <!-- Ссылка на страницу со всеми товарами -->
+                <a href="./404.html" class="btn btn-link text-decoration-none">
+                    Все товары <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Контейнер для карусели -->
+            <div class="position-relative">
+                <!-- Кнопка "назад" для прокрутки карусели -->
+                <button class="carousel-btn carousel-btn-prev" onclick="moveSlide(-1, 'new')">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <!-- Дорожка карусели, где будут динамически добавляться карточки товаров -->
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="cardsTrack">
+                        <!-- Карточки будут добавлены через JS -->
+                    </div>
+                </div>
+
+                <!-- Кнопка "вперед" для прокрутки карусели -->
+                <button class="carousel-btn carousel-btn-next" onclick="moveSlide(1, 'new')">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Секция "Популярное" -->
+        <section id="Популярное" class="container-fluid mb-5">
+            <!-- Заголовок и ссылка "Все товары" -->
+            <div class="d-flex justify-content-between align-items-baseline mb-4">
+                <h2>Популярное</h2>
+                <!-- Ссылка на страницу со всеми товарами -->
+                <a href="./404.html" class="btn btn-link text-decoration-none">
+                    Все товары <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Контейнер для карусели -->
+            <div class="position-relative">
+                <!-- Кнопка "назад" для прокрутки карусели -->
+                <button class="carousel-btn carousel-btn-prev" onclick="moveSlide(-1, 'popular')">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <!-- Дорожка карусели, где будут динамически добавляться карточки товаров -->
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="popularTrack">
+                        <!-- Карточки будут добавлены через JS -->
+                    </div>
+                </div>
+
+                <!-- Кнопка "вперед" для прокрутки карусели -->
+                <button class="carousel-btn carousel-btn-next" onclick="moveSlide(1, 'popular')">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-light pt-3 pb-4 border-top">
+        <div class="container">
+            <!-- Основная секция с колонками -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 mb-5">
+                <!-- Колонка 1: Мобильное приложение -->
+                <div class="col">
+                    <div class="text-center h-100">
+                        <i class="bi bi-qr-code text-dark mb-3" style="font-size: 5rem;"></i>
+                        <p class="fw-bold mb-1 fs-5">В приложении удобнее!</p>
+                        <p class="text-muted small mb-3">Скачивайте для быстрых покупок</p>
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                            <a href="./404.html" class="btn btn-outline-dark btn-sm">
+                                <i class="bi bi-apple me-1"></i> App Store
+                            </a>
+                            <a href="./404.html" class="btn btn-outline-dark btn-sm">
+                                <i class="bi bi-google-play me-1"></i> Google Play
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Колонка 2: Покупателям -->
+                <div class="col d-flex flex-column align-items-center">
+                    <p class="fw-bold mb-3 fs-5">Покупателям</p>
+                    <ul class="list-unstyled mb-0 text-start">
+                        <li class="mb-2"><a href="./faq.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-patch-question me-2"></i>Частые вопросы</a></li>
+                        <li class="mb-2"><a href="./404.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-truck me-2"></i>Доставка и оплата</a></li>
+                        <li class="mb-2"><a href="./404.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-arrow-return-left me-2"></i>Возврат и обмен</a></li>
+                        <li class="mb-2"><a href="./404.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-shield-check me-2"></i>Гарантия</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 3: Компания -->
+                <div class="col d-flex flex-column align-items-center">
+                    <p class="fw-bold mb-3 fs-5">Компания</p>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><a href="./404.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-info-circle me-2"></i>О нас</a></li>
+                        <li class="mb-2"><a href="./404.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-newspaper me-2"></i>Новости</a></li>
+                        <li class="mb-2"><a href="./404.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-briefcase me-2"></i>Вакансии</a></li>
+                        <li class="mb-2"><a href="./404.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-file-text me-2"></i>Документы</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 4: Контакты -->
+                <div class="col d-flex flex-column align-items-center">
+                    <p class="fw-bold mb-3 fs-5">Контакты</p>
+                    <ul class="list-unstyled ">
+                        <li class="mb-2"><a href="tel:+78001234567" class="text-dark text-decoration-none"><i
+                                    class="bi bi-telephone me-2"></i>8 (800) 123-45-67</a></li>
+                        <li class="mb-2"><a href="mailto:support@mycompany.com"
+                                class="text-dark text-decoration-none"><i
+                                    class="bi bi-envelope me-2"></i>help@mycompany.ru</a></li>
+                        <li class="mb-2"><i class="bi bi-clock me-2"></i>Пн-Пт: 9:00-21:00</li>
+                        <li class="mb-2"><a href="./contacts.html" class="text-dark text-decoration-none"><i
+                                    class="bi bi-shop me-2"></i>Адреса магазинов</a></li>
+                    </ul>
+                    <div class="d-flex gap-3 ">
+                        <a href="./404.html" class="text-dark fs-4"><i class="bi bi-telegram"></i></a>
+                        <a href="./404.html" class="text-dark fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="./404.html" class="text-dark fs-4"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Нижняя секция -->
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <div class="d-flex align-items-center">
+                        <img src="./assets/img/Logo.png" width="120" alt="Логотип" class="me-3">
+                        <span class="text-muted">© 2026 Маркетплейс электроники. Все права защищены.</span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex flex-wrap justify-content-md-end align-items-center gap-3">
+                        <a href="./404.html" class="text-muted text-decoration-none">Политика конфиденциальности</a>
+                        <a href="./404.html" class="text-muted text-decoration-none">Пользовательское соглашение</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Кнопка прокрутки наверх -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Наверх">↑</button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Собственные скрипты -->
+    <script src="./assets/scripts/menu.js"></script>
+    <script src="./assets/scripts/carousel.js"></script>
+    <script src="./assets/scripts/stateSync.js"></script>
+
+</body>
+
+</html>
